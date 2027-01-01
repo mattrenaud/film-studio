@@ -1,5 +1,24 @@
 # Operations
 
+## Choose an execution environment
+
+See [rendering profiles](environments.md) for the proposed settings and limits. Use the following checks on each candidate host before assigning work.
+
+| Environment | Checks |
+|---|---|
+| Apple Silicon macOS | Install native ARM64 Blender. Check available unified memory and test Metal in Blender Preferences → System → Cycles Render Devices. Select GPU Compute in the scene for a manual Cycles test. Keep Docker services separate. |
+| Windows or Linux NVIDIA | Check driver visibility with `nvidia-smi`, then test the actual Blender OptiX or CUDA device. Validate the same plugins, fonts and color settings on every worker. |
+| Linux CPU or container | Verify Blender background rendering, FFmpeg filters, fonts, writable output and available RAM. Use the CPU smoke test before adding GPU dependencies. |
+
+For a native preview, make sure `blender`, `ffmpeg` and `ffprobe` are on PATH. On macOS with the standard Blender installation, run `export PATH="/Applications/Blender.app/Contents/MacOS:$PATH"` in the current shell. Check for the filters and encoder listed below. Run these commands from the checkout.
+
+```sh
+python3 -m studio preview productions/tudor-dynasty/S01E01/episode.json
+python3 -m studio.verify build/preview.mp4
+```
+
+The preview script resets Blender settings and does not select Metal or OptiX. Test GPU rendering separately. The existing AMD64 image may run through emulation on ARM64. Validate a native Linux ARM64 build and the full offline preview before claiming multi-architecture image support.
+
 ## Image and workstation
 
 The default Linux image contains OpenCode, Python, MCP, Git LFS, SQLite, NumPy, SciPy, OpenCV, OpenTimelineIO, SoundFile, Blender, FFmpeg, FFprobe and fonts. The draft uses the FFmpeg Flite filter and its slt voice. It is a timing guide. On a native installation check for flite, drawtext, libx264 and Blender Cycles. Use Python 3.12 or newer and install requirements.txt in an isolated environment for MCP. The CLI preview itself uses the Python standard library.

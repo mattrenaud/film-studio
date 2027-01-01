@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "profiles": {
+    "apple_m2_air": {
+      "platform": "darwin/arm64",
+      "renderer": "blender",
+      "cycles_device": "METAL",
+      "max_jobs": 1,
+      "preview": {"engine": "eevee", "size": [1280, 720], "fps": 24},
+      "final": {"engine": "cycles", "size": [1920, 1080], "fps": 24, "sample_limit": 128, "adaptive_sampling": true, "denoise": true}
+    },
+    "nvidia_workstation": {
+      "platform": "windows/amd64",
+      "renderer": "blender",
+      "cycles_device": "OPTIX",
+      "max_jobs": 1,
+      "preview": {"engine": "eevee", "size": [1920, 1080], "fps": 24},
+      "final": {"engine": "cycles", "size": [3840, 2160], "fps": 24, "sample_limit": 512, "adaptive_sampling": true, "denoise": true}
+    },
+    "linux_cpu": {
+      "platform": "linux/amd64",
+      "renderer": "blender",
+      "cycles_device": "CPU",
+      "max_jobs": 1,
+      "preview": {"engine": "cycles", "size": [960, 540], "fps": 24, "sample_limit": 6},
+      "final": {"engine": "cycles", "size": [1920, 1080], "fps": 24, "sample_limit": 128, "adaptive_sampling": true, "denoise": true}
+    }
+  }
+}

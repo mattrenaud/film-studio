@@ -4,6 +4,12 @@ An OpenCode workspace for producing historical documentaries with hosted languag
 
 [Studio design](docs/design.md) · [Tudor production brief](productions/tudor-dynasty/README.md) · [Opening sequence](productions/tudor-dynasty/S01E01/episode.json) · [Operations](docs/operations.md)
 
+## Rendering environments
+
+[Compare the M2 Air, NVIDIA workstation and Linux CPU profiles side by side](docs/environments.md) · [Profile registry](profiles/render.json)
+
+The design supports independent authoring and rendering hosts. Profiles are proposed presets. The current CLI builds a timing preview with fixed settings, and CI exports a Linux AMD64 image.
+
 ## Render the first cut
 
 Use Linux containers on Docker Desktop or Docker Engine. From the repository root run these commands in Bash, PowerShell or a terminal with Docker available.

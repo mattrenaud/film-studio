@@ -4,6 +4,10 @@
 
 A producer and three specialist OpenCode agents share a hosted model and a read-only MCP tool. The CLI validates an episode, resolves three symbolic sets, invokes headless Blender Cycles and times each still to a locally synthesized voice. FFmpeg assembles the cut. FFprobe checks stream lengths and FFmpeg decodes the result. Editing the JSON and rerunning produces a new draft. No text-to-video model, local LLM or performance recording is involved.
 
+## Rendering environments
+
+Read the [side-by-side profiles and worker selection rules](environments.md) before implementing an adapter. Keep production specifications independent of hardware. Resolve a profile per job, with no global default. Separate the digital human rig from the renderer and validate both before queuing a shot.
+
 ## Target architecture
 
 The following diagram includes planned components. Only the path described above is implemented.
