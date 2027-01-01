@@ -1,0 +1,9 @@
+build/
+.venv/
+__pycache__/
+*.pyc
+.env*
+node_modules/
+*.blend1
+*.mp4
+*.exr
