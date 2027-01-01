@@ -1,0 +1,15 @@
+{
+  "id": "S01E01",
+  "title": "The Crown After Bosworth",
+  "fps": 24,
+  "claims": {
+    "B1": {"status": "pending", "lead": "Battlefields Trust, Bosworth battlefield record"},
+    "B2": {"status": "pending", "lead": "Parliament Rolls of Medieval England, Parliament of 1485, settlement of the crown"},
+    "B3": {"status": "pending", "lead": "Westminster Abbey, Henry VII and Elizabeth of York"}
+  },
+  "shots": [
+    {"id":"s010","set":"field","caption":"Leicestershire, 22 August 1485","claim":"B1","line":"At Bosworth, Richard the Third was killed. Henry Tudor had won the battle."},
+    {"id":"s020","set":"crown","caption":"A new king","claim":"B3","line":"Henry was crowned in October. His marriage to Elizabeth of York was still months away."},
+    {"id":"s030","set":"record","caption":"Parliament, November 1485","claim":"B2","line":"What could an act of Parliament give Henry that victory on the battlefield could not?"}
+  ]
+}
